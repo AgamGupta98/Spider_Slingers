@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import { ShieldAlert, Map, Activity, LogIn, LayoutDashboard, Settings, User, Database } from 'lucide-react';
+import { ShieldAlert, Map, Activity, LogIn, LayoutDashboard, Settings, User, Database, FileText, Bell } from 'lucide-react';
 import CitizenDashboard from './pages/CitizenDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import EmergencyRecords from './pages/EmergencyRecords';
 import MapPage from './pages/MapPage';
 import ActivityPage from './pages/ActivityPage';
 import SettingsPage from './pages/SettingsPage';
+import ReportPage from './pages/ReportPage';
+import NotificationsPage from './pages/NotificationsPage';
+import ProfilePage from './pages/ProfilePage';
 import VoiceAssistant from './components/VoiceAssistant';
 import ChatBot from './components/ChatBot';
 import './index.css';
@@ -22,6 +25,9 @@ function App() {
           <Route path="/admin/records" element={<AdminLayout><EmergencyRecords /></AdminLayout>} />
           <Route path="/map" element={<CitizenLayout><MapPage /></CitizenLayout>} />
           <Route path="/activity" element={<CitizenLayout><ActivityPage /></CitizenLayout>} />
+          <Route path="/report" element={<CitizenLayout><ReportPage /></CitizenLayout>} />
+          <Route path="/notifications" element={<CitizenLayout><NotificationsPage /></CitizenLayout>} />
+          <Route path="/profile" element={<CitizenLayout><ProfilePage /></CitizenLayout>} />
           <Route path="/settings" element={<CitizenLayout><SettingsPage /></CitizenLayout>} />
         </Routes>
       </div>
@@ -103,7 +109,7 @@ function CitizenLayout({ children }) {
       <VoiceAssistant />
       <ChatBot />
 
-      <div className="bottom-nav">
+      <div className="bottom-nav" style={{ overflowX: 'auto', justifyContent: 'flex-start' }}>
         <button className={`nav-item ${location.pathname === '/citizen' ? 'active' : ''}`} onClick={() => navigate('/citizen')}>
           <LayoutDashboard size={24} />
           Home
@@ -111,6 +117,18 @@ function CitizenLayout({ children }) {
         <button className={`nav-item ${location.pathname === '/map' ? 'active' : ''}`} onClick={() => navigate('/map')}>
           <Map size={24} />
           Map
+        </button>
+        <button className={`nav-item ${location.pathname === '/report' ? 'active' : ''}`} onClick={() => navigate('/report')}>
+          <FileText size={24} />
+          Report
+        </button>
+        <button className={`nav-item ${location.pathname === '/notifications' ? 'active' : ''}`} onClick={() => navigate('/notifications')}>
+          <Bell size={24} />
+          Alerts
+        </button>
+        <button className={`nav-item ${location.pathname === '/profile' ? 'active' : ''}`} onClick={() => navigate('/profile')}>
+          <User size={24} />
+          Profile
         </button>
         <button className={`nav-item ${location.pathname === '/activity' ? 'active' : ''}`} onClick={() => navigate('/activity')}>
           <Activity size={24} />
