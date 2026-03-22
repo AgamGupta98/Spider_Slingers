@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { AlertCircle, MapPin, Clock, Users, TrendingUp, Filter, Search } from 'lucide-react';
 import DataCollectionService from '../services/DataCollectionService';
 import EmergencyMap from '../components/EmergencyMap';
@@ -13,14 +13,7 @@ export default function EmergencyRecords() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedEmergency, setSelectedEmergency] = useState(null);
 
-  useEffect(() => {
-    loadData();
-    // Refresh data every 30 seconds for real-time updates
-    const interval = setInterval(loadData, 30000);
-    return () => clearInterval(interval);
-  }, [filter]);
-
-  async function loadData() {
+  const loadData = useCallback(async () => {
     try {
       setLoading(true);
       
@@ -39,7 +32,14 @@ export default function EmergencyRecords() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [filter]);
+
+  useEffect(() => {
+    loadData();
+    // Refresh data every 30 seconds for real-time updates
+    const interval = setInterval(loadData, 30000);
+    return () => clearInterval(interval);
+  }, [loadData]);
 
   const filteredEmergencies = emergencies.filter(e => {
     const searchLower = searchTerm.toLowerCase();

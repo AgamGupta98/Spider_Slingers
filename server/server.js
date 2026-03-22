@@ -1,3 +1,4 @@
+/* global process */
 import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
@@ -21,7 +22,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api', recordRoutes);
 
 // Error handling middleware
-app.use((err, req, res, next) => {
+app.use((err, req, res) => {
   console.error('Server error:', err);
   res.status(500).json({
     error: 'Internal server error',

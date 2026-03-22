@@ -175,5 +175,6 @@ svg circle {
 /* Tooltips */
 svg title {
   pointer-events: none;
+  -webkit-user-select: none;
   user-select: none;
 }

@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MapPin, ZoomIn, ZoomOut } from 'lucide-react';
 import './EmergencyMap.css';
 
 export default function EmergencyMap({ emergencies }) {
   const [zoom, setZoom] = useState(1);
-  const [center, setCenter] = useState({ lat: 28.6139, lng: 77.2090 });
 
   if (!emergencies || emergencies.length === 0) {
     return (

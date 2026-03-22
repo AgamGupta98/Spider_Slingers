@@ -29,7 +29,7 @@ export class DataCollectionService {
     // Continuous tracking using watchPosition
     this.watchId = navigator.geolocation.watchPosition(
       (position) => {
-        const { latitude, longitude, accuracy, altitude, heading, speed } = position.coords;
+        const { latitude, longitude, accuracy, altitude, speed } = position.coords;
         this.logGPSData(userId, {
           latitude,
           longitude,

@@ -305,7 +305,6 @@ router.get('/issues', async (req, res) => {
 // Get emergency statistics
 router.get('/analytics/emergencies', async (req, res) => {
   try {
-    const { startDate, endDate } = req.query;
 
     // Total emergencies
     const totalEmergencies = await db().get(
