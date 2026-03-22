@@ -1,0 +1,24 @@
+{
+  "name": "one-smart-server",
+  "version": "2.0.0",
+  "description": "One Smart Backend - Real-time Data Collection and Storage",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "sqlite": "^5.0.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "uuid": "^9.0.0",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {},
+  "keywords": ["one-smart", "backend", "sqlite", "real-time"],
+  "author": "One Smart Team",
+  "license": "MIT"
+}
